@@ -10,7 +10,8 @@ public class AuthService {
 
     public String normalizeEmail(String input) {
         String e = input.trim().toLowerCase();
-        if (!e.contains("@")) e = e + "@milou.com";
+        if (!e.contains("@"))
+            e = e + "@milou.com";
         return e;
     }
 
@@ -35,5 +36,7 @@ public class AuthService {
         return u;
     }
 
-    private String hash(String s) { return Integer.toHexString(Objects.hash(s)); }
+    private String hash(String s) {
+        return Integer.toHexString(Objects.hash(s));
+    }
 }

@@ -22,7 +22,8 @@ public class UserRepository {
             tx.commit();
             return user;
         } catch (Exception e) {
-            if (tx != null) tx.rollback();
+            if (tx != null)
+                tx.rollback();
             throw e;
         }
     }

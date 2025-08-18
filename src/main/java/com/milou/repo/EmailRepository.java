@@ -39,7 +39,8 @@ public class EmailRepository {
             s.persist(er);
             tx.commit();
         } catch (Exception e) {
-            if (tx != null) tx.rollback();
+            if (tx != null)
+                tx.rollback();
             throw e;
         }
     }
@@ -97,7 +98,8 @@ public class EmailRepository {
             }
             tx.commit();
         } catch (Exception e) {
-            if (tx != null) tx.rollback();
+            if (tx != null)
+                tx.rollback();
             throw e;
         }
     }

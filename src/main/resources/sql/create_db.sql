@@ -29,3 +29,7 @@ CREATE TABLE IF NOT EXISTS email_recipients (
 );
 
 CREATE INDEX idx_emails_sent_at ON emails(sent_at DESC);
+
+select * from milouuu.users;
+select * from milouuu.email_recipients;
+select * from milouuu.emails;

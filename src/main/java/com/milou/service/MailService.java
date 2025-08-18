@@ -16,14 +16,19 @@ public class MailService {
 
     public String send(User sender, List<String> recipientsRaw, String subject, String body) {
         validateSubject(subject);
-        if (body == null || body.isBlank()) throw new AppException("Body cannot be empty.");
+
+        if (body == null || body.isBlank())
+            throw new AppException("Body cannot be empty.");
 
         List<User> recipients = resolveRecipients(recipientsRaw);
-        if (recipients.isEmpty()) throw new AppException("No valid recipients.");
+        if (recipients.isEmpty())
+            throw new AppException("No valid recipients.");
 
         Email email = new Email(uniqueCode(), sender, subject, body);
         email = emailRepo.save(email);
-        for (User r : recipients) emailRepo.addRecipient(email, r);
+        for (User r : recipients)
+            emailRepo.addRecipient(email, r);
+
         return email.getCode();
     }
 
@@ -32,9 +37,11 @@ public class MailService {
         boolean isSender = e.getSender().getId().equals(current.getId());
         boolean isRecipient = emailRepo.recipientsForEmail(e.getId()).stream()
                 .anyMatch(mail -> mail.equalsIgnoreCase(current.getEmail()));
-        if (!isSender && !isRecipient) return "You cannot read this email."; // exact text
+        if (!isSender && !isRecipient)
+            return "You cannot read this email.";
 
-        if (isRecipient) emailRepo.markRead(e.getId(), current.getId());
+        if (isRecipient)
+            emailRepo.markRead(e.getId(), current.getId());
         String recipientsCsv = String.join(", ", emailRepo.recipientsForEmail(e.getId()));
         return "Code: " + e.getCode() + "\n" +
                "Recipient(s): " + recipientsCsv + "\n" +
@@ -90,15 +97,18 @@ public class MailService {
         for (String s : raw) {
             String e = normalizeEmail(s);
             User u = userRepo.findByEmail(e);
-            if (u == null) throw new AppException("Recipient not found: " + e);
+            if (u == null)
+                throw new AppException("Recipient not found: " + e);
             out.add(u);
         }
         return out;
     }
 
     private void validateSubject(String subject) {
-        if (subject == null || subject.isBlank()) throw new AppException("Subject cannot be empty.");
-        if (subject.length() > 255) throw new AppException("Subject is too long for the database.");
+        if (subject == null || subject.isBlank())
+            throw new AppException("Subject cannot be empty.");
+        if (subject.length() > 255)
+            throw new AppException("Subject is too long for the database! please try again.");
     }
 
     private String normalizeEmail(String input) {
@@ -110,14 +120,16 @@ public class MailService {
     private String uniqueCode() {
         for (int i = 0; i < 20; i++) {
             String c = CodeGenerator.next6();
-            if (emailRepo.findByCode(c) == null) return c;
+            if (emailRepo.findByCode(c) == null)
+                return c;
         }
         throw new AppException("Could not generate unique code. Try again.");
     }
 
     private Email requireEmail(String code) {
         Email e = emailRepo.findByCode(code);
-        if (e == null) throw new AppException("Email not found: " + code);
+        if (e == null)
+            throw new AppException("Email not found: " + code);
         return e;
     }
 

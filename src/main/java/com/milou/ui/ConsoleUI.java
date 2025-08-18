@@ -1,29 +1,30 @@
 package com.milou.ui;
 
 import com.milou.model.User;
-import com.milou.service.HibernateUtil;
 import com.milou.service.*;
 
 import java.util.*;
 
 public class ConsoleUI {
-    private final Scanner in = new Scanner(System.in);
+    private final Scanner scn = new Scanner(System.in);
     private final AuthService auth = new AuthService();
     private final MailService mail = new MailService();
 
     public void run() {
         HibernateUtil.init();
         try {
+            System.out.println("Welcome To Milou Email Service!");
             while (true) {
                 System.out.print("[L]ogin, [S]ign up: ");
-                String cmd = readLine();
-                if (equalsAny(cmd, "l", "login")) {
+                String input = readLine();
+                if (equalsAny(input, "l", "login")) {
                     User u = doLogin();
                     afterLogin(u);
-                } else if (equalsAny(cmd, "s", "sign up", "signup")) {
+                } else if (equalsAny(input, "s", "sign up", "signup")) {
                     doSignup();
                     System.out.println("Your new account is created. \nGo ahead and login!\n");
                 } else {
+                    System.out.println("Invalid choice. Please choose from the options given!");
                 }
             }
         } finally {
@@ -79,6 +80,7 @@ public class ConsoleUI {
                 } else if (equalsAny(cmd, "f", "forward")) {
                     doForward(u);
                 } else {
+                    System.out.println("Invalid choice. Please choose from the options given!");
                 }
             } catch (AppException ex) {
                 System.out.println(ex.getMessage());
@@ -146,7 +148,9 @@ public class ConsoleUI {
 
     private boolean equalsAny(String s, String... opts) {
         String x = s == null ? "" : s.trim().toLowerCase();
-        for (String o : opts) if (x.equals(o)) return true;
+        for (String o : opts)
+            if (x.equals(o))
+                return true;
         return false;
     }
 
@@ -155,13 +159,17 @@ public class ConsoleUI {
         List<String> res = new ArrayList<>();
         for (String p : parts) {
             String t = p.trim();
-            if (!t.isEmpty()) res.add(t);
+            if (!t.isEmpty())
+                res.add(t);
         }
         return res;
     }
 
-    private String readLine() { return in.nextLine(); }
+    private String readLine() {
+        return scn.nextLine();
+    }
+
     private String readParagraph() {
-        return in.nextLine();
+        return scn.nextLine();
     }
 }

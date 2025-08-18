@@ -60,3 +60,8 @@ java.lang.IllegalStateException: Cannot get a connection as the driver manager i
 [WARN] 2025-08-16 18:19:04 org.hibernate.orm.connections.pooling - HHH10001002: Using built-in connection pool (not intended for production use)
 [WARN] 2025-08-16 18:26:01 org.hibernate.orm.connections.pooling - HHH10001002: Using built-in connection pool (not intended for production use)
 [WARN] 2025-08-16 18:35:28 org.hibernate.orm.connections.pooling - HHH10001002: Using built-in connection pool (not intended for production use)
+[WARN] 2025-08-17 01:24:40 org.hibernate.orm.connections.pooling - HHH10001002: Using built-in connection pool (not intended for production use)
+[WARN] 2025-08-17 12:15:36 org.hibernate.orm.connections.pooling - HHH10001002: Using built-in connection pool (not intended for production use)
+[WARN] 2025-08-17 12:59:06 org.hibernate.orm.connections.pooling - HHH10001002: Using built-in connection pool (not intended for production use)
+[WARN] 2025-08-18 20:19:19 org.hibernate.orm.connections.pooling - HHH10001002: Using built-in connection pool (not intended for production use)
+[WARN] 2025-08-18 21:51:53 org.hibernate.orm.connections.pooling - HHH10001002: Using built-in connection pool (not intended for production use)
